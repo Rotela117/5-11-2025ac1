@@ -1,0 +1,146 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+header h1 {
+    /* El título principal se anima más rápido */
+    animation: aparecer 1s ease-in-out; 
+}
+
+header {
+    background-color: #0078d7;
+    color: white;
+    text-align: center;
+    padding: 1rem 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: bold;
+    /* Actividad 5: Cambiamos la velocidad de transición de 0.3s a 0.6s (más lenta) */
+    transition: color 5s, transform 5s; 
+}
+
+nav a:hover {
+    color: #ffdf00;
+    transform: scale(1.1); 
+}
+
+main {
+    padding: 20px;
+}
+
+/* Modificación de la Actividad 4 (y estilos iniciales) */
+section, article {
+    background-color: white;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    /* Transición que aplica a los cambios de hover y a la animación del artículo */
+    transition: transform 0.3s, box-shadow 0.3s; 
+}
+
+/* Modificación de la Actividad 4: Añade scale(1.02) */
+section:hover, article:hover {
+    transform: translateY(-5px) scale(1.02); /* Levantar y aumentar tamaño */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+footer {
+    background-color: #222;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+}
+
+@keyframes aparecer {
+    0% {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- CÓDIGO AÑADIDO / MODIFICADO PARA ACTIVIDADES --- */
+
+/* ACT. 1: Estilos y :active del botón */
+.btn-interactivo {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #0078d7;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    outline: none;
+    box-shadow: 0 4px #005bb5;
+    transition: background-color 0.1s ease, transform 0.1s ease, box-shadow 0.1s ease; 
+}
+
+.btn-interactivo:active {
+    background-color: #ffdf00;
+    color: #333;
+    transform: translateY(2px) scale(0.98); 
+    box-shadow: 0 2px #ffc400;
+}
+
+/* ACT. 2: Definición de la animación de movimiento y color para el artículo */
+@keyframes cambiarColorYMover {
+    0% {
+        transform: translateX(0); 
+        background-color: white; 
+    }
+    50% {
+        transform: translateX(50px); 
+        background-color: #ffeaa7; 
+    }
+    100% {
+        transform: translateX(0); 
+        background-color: #b2f0b2; 
+    }
+}
+
+/* ACT. 3 (Mejora): Definición de la animación de giro completo con pausa para el h3 */
+@keyframes giroCompletoPausa {
+    0% {
+        transform: rotate(0deg); 
+    }
+    50% {
+        transform: rotate(360deg); 
+    }
+    50.01% {
+        transform: rotate(0deg); 
+    }
+    100% {
+        transform: rotate(0deg); 
+    }
+}
+
+/* ACT. 2: Aplicación de la animación al elemento <article> */
+article {
+    animation-name: cambiarColorYMover;
+    animation-duration: 4s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite; 
+    animation-direction: alternate; /* Hace que se mueva de izq. a der. y viceversa */
+}
+
+/* ACT. 3 (Mejora): Aplicación de la animación al h3 */
+article h3 {
+    display: inline-block; 
+    animation-name: giroCompletoPausa; 
+    animation-duration: 4s; 
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite; 
+}
